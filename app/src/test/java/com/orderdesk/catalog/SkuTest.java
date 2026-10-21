@@ -17,4 +17,7 @@ class SkuTest {
     @Test void rejectsInnerSpaces(){
         assertThrows(IllegalArgumentException.class, () -> Sku.of("AB 12"));
     }
+    @Test void innerTab() {
+        assertEquals("AB\t12", Sku.of("AB\t12").code());
+    }
 }

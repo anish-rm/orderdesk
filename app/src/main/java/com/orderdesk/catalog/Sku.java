@@ -5,7 +5,7 @@ import java.util.Locale;
 public final class Sku {
     private final String code;
 
-    Sku(String code) {
+    private Sku(String code) {
         this.code = code;
     }
     public static Sku of(String raw) {

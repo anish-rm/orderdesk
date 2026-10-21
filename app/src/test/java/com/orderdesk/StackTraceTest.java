@@ -16,7 +16,7 @@ class StackTraceTest {
     }
 
     @Test void overflowIsAnErrorAndTheTraceIsCapped() {
-        StackOverflowError e = assertThrows(StackOverflowError.class, () -> Recursion.dive(0));
+        StackOverflowError e = assertThrows(StackOverflowError.class, () -> new Recursion().dive(0));
         assertEquals(1024, e.getStackTrace().length);
         assertEquals("dive", e.getStackTrace()[0].getMethodName());
     }
