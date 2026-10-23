@@ -1,11 +1,10 @@
 package com.orderdesk.pricing;
 
-public class PercentOff extends Discount{
+public class PercentOff implements Discount{
     private final int percent;
     public PercentOff(int percent){
         if(percent < 1 || percent > 100) throw new IllegalArgumentException("Percent must be between 1 to 100. Provided:" + percent);
         this.percent = percent;
-        super();
     }
 
     @Override
@@ -14,7 +13,7 @@ public class PercentOff extends Discount{
     }
 
     @Override
-    protected String name() {
+    public String name() {
         return this.percent + "% off";
     }
 }

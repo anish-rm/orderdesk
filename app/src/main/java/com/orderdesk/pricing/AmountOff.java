@@ -1,9 +1,9 @@
 package com.orderdesk.pricing;
 
-public class AmountOff extends Discount{
+public class AmountOff implements Discount{
     private final long cents;
     public AmountOff(long cents){
-        if(cents <= 0) throw new IllegalArgumentException("Amount should be greater than 0");
+        if(cents <= 0) throw new IllegalArgumentException("Amount should be greater than 0, but given : "+cents);
         this.cents = cents;
     }
 
@@ -13,7 +13,7 @@ public class AmountOff extends Discount{
     }
 
     @Override
-    protected String name() {
+    public String name() {
         return this.cents + " cents off";
     }
 }

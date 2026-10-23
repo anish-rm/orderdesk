@@ -1,14 +1,14 @@
 package com.orderdesk.pricing;
 
-public class Discount {
-    public long apply(long unitPriceCents){
-        return unitPriceCents;
-    }
-    protected String name(){
-        return "none";
+public interface Discount {
+    long apply(long unitPriceCents);
+    String name();
+
+    default String describe(){
+        return "Discount[" + name() + "]";
     }
 
-    public final String describe(){
-        return "Discount[" + name() + "]";
+    static Discount none(){
+        return new NoDiscount();
     }
 }

@@ -7,17 +7,17 @@ class DiscountTest {
 
     @Test
     void baseDiscountChangesNothing() {
-        Discount d = new Discount();
+        Discount d = Discount.none();
         assertEquals(1000, d.apply(1000));
         assertEquals("Discount[none]", d.describe());
     }
 
     @Test
     void percentOffThroughBaseReference() {
-        Discount d = new PercentOff(10);                 // declared Discount, object PercentOff
+        Discount d = new PercentOff(10);                
         assertEquals(900, d.apply(1000));
-        assertEquals(900, d.apply(999));                  // integer division — trace it
-        assertEquals("Discount[10% off]", d.describe());                // final method in base, name() in child
+        assertEquals(900, d.apply(999));
+        assertEquals("Discount[10% off]", d.describe());
     }
 
     @Test
@@ -32,5 +32,13 @@ class DiscountTest {
         assertThrows(IllegalArgumentException.class, () -> new PercentOff(0));
         assertThrows(IllegalArgumentException.class, () -> new PercentOff(101));
         assertThrows(IllegalArgumentException.class, () -> new AmountOff(0));
+    }
+
+    @Test
+    void noneIsAFactoryNotAConstructor() {
+        Discount d = Discount.none();
+        assertEquals(1000, d.apply(1000));
+        assertEquals("Discount[none]", d.describe());
+        assertEquals("NoDiscount", d.getClass().getSimpleName());   // the JVM
     }
 }
