@@ -21,4 +21,22 @@ class ProductTest {
     @Test void rejectsBlankName()   {
         assertThrows(IllegalArgumentException.class, () -> new Product("AB-12", " ", 1999));
     }
+    @Test
+    void productsWithTheSameSkuAreTheSameProduct() {
+        Product full  = new Product("GUCCI-TEE-BLK-M", "Gucci cotton tee, black, M", 45000);
+        Product sale  = new Product("gucci-tee-blk-m", "Gucci tee (sale)",           39900);
+        Product other = new Product("ADIDAS-TEE-BLK-M", "Gucci cotton tee, black, M", 45000);
+
+        assertEquals(true, full.equals(sale));
+        assertEquals(false, full.equals(other));
+        assertEquals(true, full.hashCode() == sale.hashCode());
+
+        java.util.Set<Product> set = new java.util.HashSet<>();
+        set.add(full);
+        assertEquals(false, set.add(sale));
+        assertEquals(1, set.size());
+        for (Product p : set) {
+            assertEquals(45000, p.unitPriceCents());      // which object survived?
+        }
+    }
 }

@@ -25,4 +25,26 @@ public final class Product {
     public long unitPriceCents() {
         return this.unitPriceCents;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(obj == this) return true;
+        if(!(obj instanceof Product other)) return false;
+        return sku.equals(other.sku);
+    }
+
+    @Override
+    public int hashCode() {
+        return sku.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "Product["+ sku.toString() +" "+ name + " "+ unitPriceCents + "]";
+    }
+
+
+
+
 }
+
