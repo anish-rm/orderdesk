@@ -14,7 +14,7 @@ class DiscountTest {
 
     @Test
     void percentOffThroughBaseReference() {
-        Discount d = new PercentOff(10);                
+        Discount d = new PercentOff(10);
         assertEquals(900, d.apply(1000));
         assertEquals(900, d.apply(999));
         assertEquals("Discount[10% off]", d.describe());
