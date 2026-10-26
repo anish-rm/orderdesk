@@ -64,7 +64,21 @@ class SkuTest {
 
     @Test
     void toStringIsReadable() {
-        assertEquals("Sku[AB-12]", Sku.of(" ab-12 ").toString());
-        assertEquals("Sku[X1]", "" + Sku.of("x1"));
+        assertEquals("Sku[code=AB-12]", Sku.of(" ab-12 ").toString());
+        assertEquals("Sku[code=X1]", "" + Sku.of("x1"));
+    }
+
+    @Test
+    void recordGeneratesTheObjectMethods() {
+        Sku a = new Sku(" ab-12 ");
+        Sku b = Sku.of("AB-12");                  // keep of() as a thin alias for now — Lab A decides its fate
+
+        assertEquals("Sku[code=AB-12]", a.toString());                                 // 1  exact string
+        assertEquals(true, a.equals(b));                                    // 2
+        assertEquals(false, a == b);                                         // 3
+        assertEquals(true, a.hashCode() == b.hashCode());                   // 4
+        assertEquals("X1", new Sku("x1").code());                           // 5
+        assertEquals("Record", Sku.class.getSuperclass().getSimpleName());      // 6  a String
+        assertThrows(IllegalArgumentException.class, () -> new Sku("a b"));                           // 7
     }
 }

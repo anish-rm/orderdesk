@@ -1,0 +1,40 @@
+package com.orderdesk.order;
+
+public enum OrderStatus {
+    NEW("N"),
+    PAID("P"),
+    SHIPPED("S"),
+    DELIVERED("D"),
+    CANCELLED("X");
+
+    private final String code;
+
+    OrderStatus(String code){
+        this.code = code;
+    }
+
+    public String code(){
+        return this.code;
+    }
+
+    public static OrderStatus fromCode(String code) {
+        for (OrderStatus s : values()) {
+            if (s.code.equals(code)) return s;
+        }
+        throw new IllegalArgumentException("unknown status code: '" + code + "'");
+    }
+
+    public boolean isTerminal() {
+        return this == DELIVERED || this == CANCELLED;
+    }
+
+    public boolean canTransitionTo(OrderStatus next){
+        return switch(this){
+            case NEW -> next == PAID;
+            case PAID -> next == SHIPPED;
+            case SHIPPED -> next == DELIVERED;
+            case DELIVERED -> next == CANCELLED;
+            case CANCELLED -> false;
+        };
+    }
+}
