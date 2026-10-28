@@ -1,6 +1,6 @@
 package com.orderdesk.pricing;
 
-public class AmountOff implements Discount{
+public final class AmountOff implements Discount{
     private final long cents;
     public AmountOff(long cents){
         if(cents <= 0) throw new IllegalArgumentException("Amount should be greater than 0, but given : "+cents);

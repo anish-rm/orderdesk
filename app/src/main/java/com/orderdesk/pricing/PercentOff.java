@@ -1,6 +1,6 @@
 package com.orderdesk.pricing;
 
-public class PercentOff implements Discount{
+public final class PercentOff implements Discount{
     private final int percent;
     public PercentOff(int percent){
         if(percent < 1 || percent > 100) throw new IllegalArgumentException("Percent must be between 1 to 100. Provided:" + percent);

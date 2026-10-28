@@ -33,8 +33,7 @@ public enum OrderStatus {
             case NEW -> next == PAID;
             case PAID -> next == SHIPPED;
             case SHIPPED -> next == DELIVERED;
-            case DELIVERED -> next == CANCELLED;
-            case CANCELLED -> false;
+            case DELIVERED, CANCELLED -> false;
         };
     }
 }

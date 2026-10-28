@@ -1,6 +1,6 @@
 package com.orderdesk.pricing;
 
-public interface Discount {
+public sealed interface Discount permits PercentOff,AmountOff, NoDiscount, Combo {
     long apply(long unitPriceCents);
     String name();
 

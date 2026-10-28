@@ -1,6 +1,6 @@
 package com.orderdesk.pricing;
 
-public class Combo implements Discount, Stackable{
+public final class Combo implements Discount, Stackable{
 
     private final Discount first;
     private final Discount second;
