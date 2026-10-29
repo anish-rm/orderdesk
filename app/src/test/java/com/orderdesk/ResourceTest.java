@@ -50,13 +50,14 @@ public class ResourceTest {
 
     @Test
     void twrClosesInReverseOrderBeforeCatch(){
+        log.setLength(0);
         try (Probe a = new Probe("a"); Probe b = new Probe("b")) {
             log.append("body;");
             throw new IllegalStateException("boom");
         } catch (IllegalStateException e) {
             log.append("catch;");
         }
-        assertEquals("open p1;close p1;open p2;open p1;close p1;open p2;close p2;open a;open b;body;close b;close a;catch;", log.toString());
+        assertEquals("open a;open b;body;close b;close a;catch;", log.toString());
     }
 
     @Test
