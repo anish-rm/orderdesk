@@ -2,8 +2,6 @@ package com.orderdesk.catalog;
 
 import org.junit.jupiter.api.Test;
 
-import javax.naming.OperationNotSupportedException;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RecordLimitsTest {

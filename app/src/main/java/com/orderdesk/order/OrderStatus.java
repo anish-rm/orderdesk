@@ -30,8 +30,8 @@ public enum OrderStatus {
 
     public boolean canTransitionTo(OrderStatus next){
         return switch(this){
-            case NEW -> next == PAID;
-            case PAID -> next == SHIPPED;
+            case NEW -> next == PAID || next == CANCELLED;
+            case PAID -> next == SHIPPED || next == CANCELLED;
             case SHIPPED -> next == DELIVERED;
             case DELIVERED, CANCELLED -> false;
         };
