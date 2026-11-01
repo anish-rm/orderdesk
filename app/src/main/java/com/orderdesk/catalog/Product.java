@@ -1,6 +1,8 @@
 package com.orderdesk.catalog;
 
-public final class Product {
+import com.orderdesk.repo.Identifiable;
+
+public final class Product implements Identifiable<Sku> {
     private final Sku sku;
     private final String name;
     private final long unitPriceCents;
@@ -43,8 +45,6 @@ public final class Product {
         return "Product["+ sku.toString() +" "+ name + " "+ unitPriceCents + "]";
     }
 
-
-
-
+    @Override public Sku id() { return sku; }
 }
 

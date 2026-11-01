@@ -25,9 +25,9 @@ class StackTraceTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
                 () -> new Product("AB-12", "Widget", 0));
         assertEquals("<init>", e.getStackTrace()[0].getMethodName());
-        assertEquals(11,   e.getStackTrace()[0].getLineNumber());
+        assertEquals(13,   e.getStackTrace()[0].getLineNumber());
         assertEquals("<init>", e.getStackTrace()[1].getMethodName());
-        assertEquals(17,   e.getStackTrace()[1].getLineNumber());
+        assertEquals(19,   e.getStackTrace()[1].getLineNumber());
 //        i predicted constructorFramesAreNamedInit but got this lmbda in name
         assertEquals("lambda$constructorFramesAreNamedInit$0", e.getStackTrace()[2].getMethodName());      // the frame that CALLED the convenience constructor — think about where that is
     }
