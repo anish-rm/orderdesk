@@ -12,14 +12,14 @@ public class InMemoryRepositoryTest {
     void saveThenFindById(){
         Repository<Product, Sku> repo = new InMemoryRepository<>();
         repo.save(new Product("a-1","Pen",100));
-        assertEquals("Pen", repo.findById(Sku.of("A-1")).name());
+        assertEquals("Pen", repo.findById(Sku.of("A-1")).orElseThrow().name());
     }
 
     @Test
     void findMissingIsNull() {
         Repository<Product, Sku> repo = new InMemoryRepository<>();
         repo.save(new Product("a-1","Pen",100));
-        assertEquals(null, repo.findById(Sku.of("ZZZ")));
+        assertTrue(repo.findById(Sku.of("ZZZ")).isEmpty());
     }
 
     @Test
@@ -28,7 +28,7 @@ public class InMemoryRepositoryTest {
         repo.save(new Product("a-1","Pen",100));
         repo.save(new Product("a-1","Pencil",50));
         assertEquals(1, repo.count());
-        assertEquals("Pencil", repo.findById(Sku.of("A-1")).name());
+        assertEquals("Pencil", repo.findById(Sku.of("A-1")).orElseThrow().name());
     }
 
     @Test

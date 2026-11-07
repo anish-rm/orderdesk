@@ -1,5 +1,6 @@
 package com.orderdesk.repo;
 
+import javax.swing.text.html.Option;
 import java.util.*;
 
 public final class InMemoryRepository<T extends Identifiable<ID>, ID> implements Repository<T, ID>{
@@ -12,8 +13,8 @@ public final class InMemoryRepository<T extends Identifiable<ID>, ID> implements
     }
 
     @Override
-    public T findById(ID id) {
-        return store.get(id);
+    public Optional<T> findById(ID id) {
+        return Optional.ofNullable(store.get(id));
     }
 
     @Override

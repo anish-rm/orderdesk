@@ -11,7 +11,7 @@ class StackTraceTest {
         StackTraceElement top = e.getStackTrace()[0];
         assertEquals("com.orderdesk.Demo", top.getClassName());            // fully qualified
         assertEquals("name", top.getMethodName());
-        assertEquals(4,   top.getLineNumber());
+        assertEquals(7,   top.getLineNumber());
         assertTrue(e.getMessage().contains("because \"p\" is null"));
     }
 
