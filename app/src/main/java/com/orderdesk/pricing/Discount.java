@@ -1,5 +1,7 @@
 package com.orderdesk.pricing;
 
+import static com.orderdesk.pricing.NoDiscount.INSTANCE;
+
 public sealed interface Discount permits PercentOff,AmountOff, NoDiscount, Combo {
     long apply(long unitPriceCents);
     String name();
@@ -8,7 +10,8 @@ public sealed interface Discount permits PercentOff,AmountOff, NoDiscount, Combo
         return "Discount[" + name() + "]";
     }
 
+
     static Discount none(){
-        return new NoDiscount();
+        return INSTANCE;
     }
 }

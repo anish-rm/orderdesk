@@ -1,5 +1,10 @@
 package com.orderdesk.order;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 public enum OrderStatus {
     NEW("N"),
     PAID("P"),
@@ -17,11 +22,13 @@ public enum OrderStatus {
         return this.code;
     }
 
+    private static final Map<String, OrderStatus> BY_CODE=
+            Arrays.stream(values()).collect(Collectors.toMap(OrderStatus::code, os -> os));
+
     public static OrderStatus fromCode(String code) {
-        for (OrderStatus s : values()) {
-            if (s.code.equals(code)) return s;
-        }
-        throw new IllegalArgumentException("unknown status code: '" + code + "'");
+        OrderStatus s = BY_CODE.get(code);
+        if (s == null) throw new IllegalArgumentException("unknown status code: '" + code + "'");
+        return s;
     }
 
     public boolean isTerminal() {
@@ -30,7 +37,6 @@ public enum OrderStatus {
 
     public boolean canTransitionTo(OrderStatus next){
         return switch(this){
-            //'switch' expression does not cover all possible input values
             case NEW -> next == PAID || next == CANCELLED;
             case PAID -> next == SHIPPED || next == CANCELLED;
             case SHIPPED -> next == DELIVERED;

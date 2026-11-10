@@ -97,7 +97,7 @@ class StreamsTest {
 
         List<Sku> skus = order.lines().stream()
                 .filter(l -> l.quantity() >= 2)
-                .sorted(Comparator.comparingLong(OrderLine::lineTotalCents).reversed())
+                .sorted(Comparator.comparingLong((OrderLine l) -> l.lineTotalCents()).reversed())
                 .map(OrderLine::sku)
                 .toList();
 

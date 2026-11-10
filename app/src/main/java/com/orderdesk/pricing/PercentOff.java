@@ -7,6 +7,7 @@ public final class PercentOff implements Discount{
         this.percent = percent;
     }
 
+//    discound round down in the sellers favour
     @Override
     public long apply(long unitPriceCents) {
         return unitPriceCents - (unitPriceCents * percent / 100);

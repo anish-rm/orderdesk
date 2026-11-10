@@ -1,6 +1,7 @@
 package com.orderdesk.order;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class OrderStatusTest {
@@ -44,5 +45,6 @@ class OrderStatusTest {
 
         assertThrows(NullPointerException.class, () -> m.put(null, 0));                                      // 5
     }
+
 }
 

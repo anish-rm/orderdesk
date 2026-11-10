@@ -35,6 +35,7 @@ public final class Reports {
     /** the n SKU codes with the highest total quantity, highest first; ties broken by Sku ascending;
      fewer than n if there aren't n SKUs. Build on quantityBySku(orders). */
     public static List<String> topSkuCodes(List<Order> orders, int n) {
+        if (n < 0) throw new IllegalArgumentException("n must be >= 0: " + n);
         return quantityBySku(orders).entrySet().stream()
                 .sorted(Comparator.comparingLong(Map.Entry<Sku,Long>::getValue).reversed().thenComparing(Map.Entry.<Sku,Long>comparingByKey()))
                 .limit(n)
@@ -54,7 +55,4 @@ public final class Reports {
         }
         return res;
     }
-
-    // JUSTIFICATION (2–3 lines, your words): for quantityBySku, which version would you keep in the codebase, and why —
-    // use today's table: does the chain read as the definition of the result, or does the loop say it more plainly?
 }

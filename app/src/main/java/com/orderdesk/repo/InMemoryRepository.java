@@ -17,6 +17,11 @@ public final class InMemoryRepository<T extends Identifiable<ID>, ID> implements
     }
 
     @Override
+    public List<T> findAll() {
+        return List.copyOf(store.values());
+    }
+
+    @Override
     public boolean existsById(ID id) {
         return store.containsKey(id);
     }

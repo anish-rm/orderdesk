@@ -11,6 +11,7 @@ public final class Product implements Identifiable<Sku> {
         if (sku == null)          throw new IllegalArgumentException("sku is required");
         if (name == null || name.isBlank()) throw new IllegalArgumentException("name must not be blank");
         if (unitPriceCents <= 0)  throw new IllegalArgumentException("unitPriceCents must be positive: " + unitPriceCents);
+        name = name.strip();
         this.sku = sku;
         this.name = name;
         this.unitPriceCents = unitPriceCents;
@@ -42,7 +43,7 @@ public final class Product implements Identifiable<Sku> {
 
     @Override
     public String toString() {
-        return "Product["+ sku.toString() +" "+ name + " "+ unitPriceCents + "]";
+        return "Product[sku="+ sku.toString() +", name="+ name + ", unitPriceCents="+ unitPriceCents + "]";
     }
 
     @Override public Sku id() { return sku; }
