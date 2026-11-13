@@ -7,12 +7,22 @@ import com.orderdesk.order.OrderStatus;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class OrderTextFile {
     public static void write(List<Order> orders, File file) throws IOException{
-        try(BufferedWriter bw = new BufferedWriter(new FileWriter(file, StandardCharsets.UTF_8))){
+        write(orders, file.toPath());
+    }
+    public static List<Order> read(File file) throws IOException{
+        return read(file.toPath());
+    }
+
+    public static void write(List<Order> orders, Path file) throws IOException{
+        try (BufferedWriter bw = Files.newBufferedWriter(file, StandardCharsets.UTF_8)){
             for(var order: orders){
                 bw.write(order.id() + "|" +order.status().code() + "|");
                 String olcombined = order.lines().stream()
@@ -23,23 +33,22 @@ public class OrderTextFile {
             }
         }
     }
-    public static List<Order> read(File file) throws IOException{
-        List<Order> orders = new ArrayList<>();
-        try(BufferedReader br = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))){
-            String orderlog;
-            while((orderlog = br.readLine()) != null){
-                String[] ordersplit = orderlog.split("\\|");
-                String[] linesSplit = ordersplit[2].split(";");
-                List<OrderLine> ols = new ArrayList<>();
-                for(String l : linesSplit){
-                    String[] linesplit = l.split(",");
-                    OrderLine ol = new OrderLine(Sku.of(linesplit[0]), Integer.parseInt(linesplit[1]), Long.parseLong(linesplit[2]));
-                    ols.add(ol);
-                }
-                Order order = new Order(ordersplit[0], ols, OrderStatus.fromCode(ordersplit[1]));
-                orders.add(order);
-            }
+
+    public static List<Order> read(Path file) throws IOException{
+        try (Stream<String> lines = Files.lines(file, StandardCharsets.UTF_8)) {
+            return lines.map(OrderTextFile::parseLine).toList();
         }
-        return orders;
+    }
+
+    private static Order parseLine(String orderlog) {
+        String[] ordersplit = orderlog.split("\\|");
+        String[] linesSplit = ordersplit[2].split(";");
+        List<OrderLine> ols = new ArrayList<>();
+        for(String l : linesSplit){
+            String[] linesplit = l.split(",");
+            OrderLine ol = new OrderLine(Sku.of(linesplit[0]), Integer.parseInt(linesplit[1]), Long.parseLong(linesplit[2]));
+            ols.add(ol);
+        }
+        return new Order(ordersplit[0], ols, OrderStatus.fromCode(ordersplit[1]));
     }
 }

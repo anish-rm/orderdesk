@@ -4,10 +4,14 @@ import com.orderdesk.catalog.Sku;
 import com.orderdesk.order.Order;
 import com.orderdesk.order.OrderLine;
 import com.orderdesk.order.OrderStatus;
+import com.sun.management.UnixOperatingSystemMXBean;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.*;
+import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -61,5 +65,28 @@ class OrderTextFileTest {
         br.close();
         assertThrows(IOException.class, () -> fis.read());           // the inner stream after the outer close
         br.close();                                   // second close: must not throw
+    }
+
+    @Test
+    void roundTripThroughPath(@TempDir Path dir) throws IOException{
+        Path file = dir.resolve("orders.txt");
+        OrderTextFile.write(sample(), file);
+
+        List<Order> back = OrderTextFile.read(file);
+        assertEquals(sample(), back);
+    }
+
+    @Test
+    void readViaPathLeavesNoDescriptorOpen(@TempDir Path dir) throws IOException{
+        Path file = dir.resolve("orders.txt");
+        OrderTextFile.write(sample(), file);
+        long before = openFds();
+        List<Order> back = OrderTextFile.read(file);
+        assertEquals(0, openFds() - before);
+    }
+
+    private static long openFds() {
+        UnixOperatingSystemMXBean os = (UnixOperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
+        return os.getOpenFileDescriptorCount();
     }
 }
