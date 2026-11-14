@@ -13,17 +13,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class OrderExporterTest {
-    private static List<Order> sample() {
-        Order o1 = new Order("o-1", List.of(
-                new OrderLine(Sku.of("A-1"), 2, 500),
-                new OrderLine(Sku.of("B-2"), 1, 200)));
-        Order o2 = new Order("o-2", List.of(
-                new OrderLine(Sku.of("C-3"), 4, 125)), OrderStatus.PAID);
-        Order o3 = new Order("o-3", List.of(
-                new OrderLine(Sku.of("D-4"), 5, 125)), OrderStatus.PAID);
-        return List.of(o1, o2);
-    }
-
     @Test
     void exportsOnlyPaidOrdersSortedByIdInOneWrite() throws IOException {
         FakeOrderSink sink = new FakeOrderSink();

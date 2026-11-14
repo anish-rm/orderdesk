@@ -12,7 +12,7 @@ public final class FileOrderSink implements OrderSink{
     private final Path target;
 
     public FileOrderSink(Path target){
-        this.target = Objects.requireNonNull(target, "target is required");;
+        this.target = Objects.requireNonNull(target, "target is required");
     }
     @Override
     public void write(List<Order> orders) throws IOException {
