@@ -5,12 +5,11 @@ import com.orderdesk.order.OrderStatus;
 import com.orderdesk.repo.Repository;
 
 import java.io.IOException;
-import java.util.Comparator;
 import java.util.*;
 
 public final class OrderExporter {
-    private Repository<Order, String> repo;
-    private OrderSink sink;
+    private final Repository<Order, String> repo;
+    private final OrderSink sink;
     public OrderExporter(Repository<Order, String> repo, OrderSink sink){
         this.repo = Objects.requireNonNull(repo, "Repo is required");
         this.sink = Objects.requireNonNull(sink, "Sink is required");

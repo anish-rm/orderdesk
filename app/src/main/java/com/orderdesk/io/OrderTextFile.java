@@ -13,7 +13,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class OrderTextFile {
+public final class OrderTextFile {
+    private OrderTextFile() {}
     public static void write(List<Order> orders, File file) throws IOException{
         write(orders, file.toPath());
     }

@@ -3,8 +3,6 @@ package com.orderdesk.inventory;
 import com.orderdesk.OrderDeskException;
 import com.orderdesk.catalog.Sku;
 
-import java.util.Objects;
-
 public class InsufficientStockException extends OrderDeskException {
     private final Sku sku;
     private final int requested;
