@@ -36,7 +36,7 @@ public final class BoundedBuffer<T> {
             lock.unlock();
         }
     }
-    
+
     @SuppressWarnings("unchecked")
     public T take() throws InterruptedException {
         lock.lock();
