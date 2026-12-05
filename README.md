@@ -5,8 +5,7 @@ A small order-management domain built in modern Java as a hands-on learning proj
 - **Language:** Java 25 (records, sealed interfaces, pattern matching for `switch`, unnamed variables, virtual threads)
 - **Build:** Gradle 9.8 with the Kotlin DSL and a version catalog
 - **Tests:** JUnit Jupiter 6
-- **Dependencies:** Guava, used only to demonstrate classpath behaviour
-
+- 
 ## Table of contents
 
 - [Getting started](#getting-started)
